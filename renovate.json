@@ -3,9 +3,10 @@
   "extends": [
     "local>damacus/renovate-config"
   ],
+  "minimumReleaseAge": "48 hours",
   "timezone": "Europe/London",
   "dependencyDashboard": true,
-  "rebaseWhen": "confident",
+  "rebaseWhen": "auto",
   "packageRules": [
     {
       "matchManagers": ["npm"],
@@ -22,6 +23,20 @@
       "groupName": "Major dependencies",
       "groupSlug": "major-dependencies",
       "automerge": false
+    },
+    {
+      "description": "Require passing checks and an aged upstream release before squash-merging",
+      "matchPackageNames": [
+        "*"
+      ],
+      "automergeType": "pr",
+      "automergeStrategy": "squash",
+      "platformAutomerge": false,
+      "ignoreTests": false,
+      "internalChecksAsSuccess": false,
+      "internalChecksFilter": "none",
+      "prCreation": "immediate",
+      "minimumReleaseAgeBehaviour": "timestamp-required"
     }
   ]
 }
