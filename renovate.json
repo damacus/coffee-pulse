@@ -10,6 +10,21 @@
   "packageRules": [
     {
       "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Major dependencies",
+      "groupSlug": "major-dependencies",
+      "automerge": false
+    },
+    {
+      "extends": [
+        "github>damacus/renovate-config:checkedAutomerge"
+      ],
+      "matchPackageNames": [
+        "*"
+      ]
+    },
+    {
+      "matchManagers": ["npm"],
       "matchUpdateTypes": ["patch", "minor", "pin", "digest"],
       "groupName": "Safe dependencies",
       "groupSlug": "safe-dependencies",
@@ -18,25 +33,13 @@
       "minimumReleaseAge": "10 days"
     },
     {
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "Major dependencies",
-      "groupSlug": "major-dependencies",
-      "automerge": false
-    },
-    {
-      "description": "Require passing checks and an aged upstream release before squash-merging",
-      "matchPackageNames": [
-        "*"
+      "extends": [
+        "github>damacus/renovate-config:manualDigestUpdates"
       ],
-      "automergeType": "pr",
-      "automergeStrategy": "squash",
-      "platformAutomerge": false,
-      "ignoreTests": false,
-      "internalChecksAsSuccess": false,
-      "internalChecksFilter": "none",
-      "prCreation": "immediate",
-      "minimumReleaseAgeBehaviour": "timestamp-required"
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest"
+      ]
     }
   ]
 }
