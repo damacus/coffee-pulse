@@ -3,10 +3,26 @@
   "extends": [
     "local>damacus/renovate-config"
   ],
+  "minimumReleaseAge": "48 hours",
   "timezone": "Europe/London",
   "dependencyDashboard": true,
-  "rebaseWhen": "confident",
+  "rebaseWhen": "auto",
   "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "Major dependencies",
+      "groupSlug": "major-dependencies",
+      "automerge": false
+    },
+    {
+      "extends": [
+        "github>damacus/renovate-config:checkedAutomerge"
+      ],
+      "matchPackageNames": [
+        "*"
+      ]
+    },
     {
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["patch", "minor", "pin", "digest"],
@@ -17,11 +33,13 @@
       "minimumReleaseAge": "10 days"
     },
     {
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["major"],
-      "groupName": "Major dependencies",
-      "groupSlug": "major-dependencies",
-      "automerge": false
+      "extends": [
+        "github>damacus/renovate-config:manualDigestUpdates"
+      ],
+      "matchUpdateTypes": [
+        "digest",
+        "pinDigest"
+      ]
     }
   ]
 }
