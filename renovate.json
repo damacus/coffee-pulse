@@ -5,7 +5,9 @@
   ],
   "minimumReleaseAge": "48 hours",
   "timezone": "Europe/London",
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "rebaseWhen": "auto",
   "packageRules": [
     {
